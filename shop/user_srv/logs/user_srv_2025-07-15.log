@@ -1,0 +1,230 @@
+2025-07-15 17:58:19.534 | INFO     | __main__:serve:56 - 启动服务：127.0.0.1:50051
+2025-07-15 17:59:42.237 | INFO     | __main__:on_exit:18 - 进程中断
+2025-07-15 17:59:43.771 | INFO     | __main__:serve:56 - 启动服务：127.0.0.1:50051
+2025-07-15 17:59:49.028 | INFO     | __main__:on_exit:18 - 进程中断
+2025-07-15 17:59:50.419 | INFO     | __main__:serve:56 - 启动服务：127.0.0.1:50051
+2025-07-15 18:27:38.338 | INFO     | __main__:on_exit:18 - 进程中断
+2025-07-15 18:27:39.213 | INFO     | __main__:serve:56 - 启动服务：127.0.0.1:50051
+2025-07-15 18:28:16.575 | ERROR    | grpc._server:_call_behavior:610 - An error has been caught in function '_call_behavior', process 'MainProcess' (18368), thread 'ThreadPoolExecutor-0_0' (25856):
+Traceback (most recent call last):
+
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1012, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x000002883330F420>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 25856)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    │    └ <function Thread.run at 0x000002883330F1A0>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 25856)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {}
+    │    │        │    │        └ <Thread(ThreadPoolExecutor-0_0, started daemon 25856)>
+    │    │        │    └ (<weakref at 0x00000288363BFAB0; to 'concurrent.futures.thread.ThreadPoolExecutor' at 0x000002883639D2B0>, <_queue.SimpleQueu...
+    │    │        └ <Thread(ThreadPoolExecutor-0_0, started daemon 25856)>
+    │    └ <function _worker at 0x000002883639B920>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 25856)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 93, in _worker
+    work_item.run()
+    │         └ <function _WorkItem.run at 0x000002883639BA60>
+    └ <concurrent.futures.thread._WorkItem object at 0x000002883639F380>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             │    │   │    │       │    └ {}
+             │    │   │    │       └ <concurrent.futures.thread._WorkItem object at 0x000002883639F380>
+             │    │   │    └ (<function _unary_response_in_pool at 0x00000288363D2F20>, <grpc._cython.cygrpc.RequestCallEvent object at 0x00000288363BF5B0...
+             │    │   └ <concurrent.futures.thread._WorkItem object at 0x000002883639F380>
+             │    └ <built-in method run of _contextvars.Context object at 0x00000288363D4CC0>
+             └ <concurrent.futures.thread._WorkItem object at 0x000002883639F380>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\grpc\_server.py", line 793, in _unary_response_in_pool
+    response, proceed = _call_behavior(
+                        └ <function _call_behavior at 0x00000288363D2AC0>
+> File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\grpc\_server.py", line 610, in _call_behavior
+    response_or_iterator = behavior(argument, context)
+                           │        │         └ <grpc._server._Context object at 0x000002883639EF90>
+                           │        └ nickName: "15922060532"
+                           │          password: "123456"
+                           │          Mobile: "15922060532"
+                           │          
+                           └ <bound method UserServicer.CreateUser of <user_srv.handler.user.UserServicer object at 0x000002883639E7B0>>
+
+  File "D:\python\shop_srv_test\pythonProject1\user_srv\handler\user.py", line 75, in CreateUser
+    user = User.get(User.mobile == request.mobile)
+           │    │   │    │         └ nickName: "15922060532"
+           │    │   │    │           password: "123456"
+           │    │   │    │           Mobile: "15922060532"
+           │    │   │    │           
+           │    │   │    └ <peewee.FieldAccessor object at 0x000002883632D220>
+           │    │   └ <Model: User>
+           │    └ <classmethod(<function Model.get at 0x00000288362A1800>)>
+           └ <Model: User>
+
+AttributeError: mobile. Did you mean: 'Mobile'?
+2025-07-15 18:28:53.665 | INFO     | __main__:on_exit:18 - 进程中断
+2025-07-15 18:28:54.565 | INFO     | __main__:serve:56 - 启动服务：127.0.0.1:50051
+2025-07-15 18:29:39.774 | ERROR    | grpc._server:_call_behavior:610 - An error has been caught in function '_call_behavior', process 'MainProcess' (7340), thread 'ThreadPoolExecutor-0_0' (33716):
+Traceback (most recent call last):
+
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1012, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x000001EDFF4FF420>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 33716)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    │    └ <function Thread.run at 0x000001EDFF4FF1A0>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 33716)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {}
+    │    │        │    │        └ <Thread(ThreadPoolExecutor-0_0, started daemon 33716)>
+    │    │        │    └ (<weakref at 0x000001ED8256FAB0; to 'concurrent.futures.thread.ThreadPoolExecutor' at 0x000001ED8254D2B0>, <_queue.SimpleQueu...
+    │    │        └ <Thread(ThreadPoolExecutor-0_0, started daemon 33716)>
+    │    └ <function _worker at 0x000001ED8254B920>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 33716)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 93, in _worker
+    work_item.run()
+    │         └ <function _WorkItem.run at 0x000001ED8254BA60>
+    └ <concurrent.futures.thread._WorkItem object at 0x000001ED82551E50>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             │    │   │    │       │    └ {}
+             │    │   │    │       └ <concurrent.futures.thread._WorkItem object at 0x000001ED82551E50>
+             │    │   │    └ (<function _unary_response_in_pool at 0x000001ED82582F20>, <grpc._cython.cygrpc.RequestCallEvent object at 0x000001ED8256F650...
+             │    │   └ <concurrent.futures.thread._WorkItem object at 0x000001ED82551E50>
+             │    └ <built-in method run of _contextvars.Context object at 0x000001ED82584E40>
+             └ <concurrent.futures.thread._WorkItem object at 0x000001ED82551E50>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\grpc\_server.py", line 793, in _unary_response_in_pool
+    response, proceed = _call_behavior(
+                        └ <function _call_behavior at 0x000001ED82582AC0>
+> File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\grpc\_server.py", line 610, in _call_behavior
+    response_or_iterator = behavior(argument, context)
+                           │        │         └ <grpc._server._Context object at 0x000001ED82551F90>
+                           │        └ nickName: "15922060512"
+                           │          password: "123456"
+                           │          Mobile: "15922060512"
+                           │          
+                           └ <bound method UserServicer.CreateUser of <user_srv.handler.user.UserServicer object at 0x000001ED8254E7B0>>
+
+  File "D:\python\shop_srv_test\pythonProject1\user_srv\handler\user.py", line 85, in CreateUser
+    user.mobile = request.mobile
+    │    │        └ nickName: "15922060512"
+    │    │          password: "123456"
+    │    │          Mobile: "15922060512"
+    │    │          
+    │    └ <peewee.FieldAccessor object at 0x000001ED824DD220>
+    └ <User: None>
+
+AttributeError: mobile. Did you mean: 'Mobile'?
+2025-07-15 18:30:21.022 | ERROR    | grpc._server:_call_behavior:610 - An error has been caught in function '_call_behavior', process 'MainProcess' (7340), thread 'ThreadPoolExecutor-0_0' (33716):
+Traceback (most recent call last):
+
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1012, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x000001EDFF4FF420>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 33716)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    │    └ <function Thread.run at 0x000001EDFF4FF1A0>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 33716)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {}
+    │    │        │    │        └ <Thread(ThreadPoolExecutor-0_0, started daemon 33716)>
+    │    │        │    └ (<weakref at 0x000001ED8256FAB0; to 'concurrent.futures.thread.ThreadPoolExecutor' at 0x000001ED8254D2B0>, <_queue.SimpleQueu...
+    │    │        └ <Thread(ThreadPoolExecutor-0_0, started daemon 33716)>
+    │    └ <function _worker at 0x000001ED8254B920>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 33716)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 93, in _worker
+    work_item.run()
+    │         └ <function _WorkItem.run at 0x000001ED8254BA60>
+    └ <concurrent.futures.thread._WorkItem object at 0x000001ED824DE650>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             │    │   │    │       │    └ {}
+             │    │   │    │       └ <concurrent.futures.thread._WorkItem object at 0x000001ED824DE650>
+             │    │   │    └ (<function _unary_response_in_pool at 0x000001ED82582F20>, <grpc._cython.cygrpc.RequestCallEvent object at 0x000001ED8258C8B0...
+             │    │   └ <concurrent.futures.thread._WorkItem object at 0x000001ED824DE650>
+             │    └ <built-in method run of _contextvars.Context object at 0x000001ED82584E40>
+             └ <concurrent.futures.thread._WorkItem object at 0x000001ED824DE650>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\grpc\_server.py", line 793, in _unary_response_in_pool
+    response, proceed = _call_behavior(
+                        └ <function _call_behavior at 0x000001ED82582AC0>
+> File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\grpc\_server.py", line 610, in _call_behavior
+    response_or_iterator = behavior(argument, context)
+                           │        │         └ <grpc._server._Context object at 0x000001ED824DD5B0>
+                           │        └ nickName: "15922060512"
+                           │          password: "123456"
+                           │          Mobile: "15922060512"
+                           │          
+                           └ <bound method UserServicer.CreateUser of <user_srv.handler.user.UserServicer object at 0x000001ED8254E7B0>>
+
+  File "D:\python\shop_srv_test\pythonProject1\user_srv\handler\user.py", line 85, in CreateUser
+    user.mobile = request.mobile
+    │    │        └ nickName: "15922060512"
+    │    │          password: "123456"
+    │    │          Mobile: "15922060512"
+    │    │          
+    │    └ <peewee.FieldAccessor object at 0x000001ED824DD220>
+    └ <User: None>
+
+AttributeError: mobile. Did you mean: 'Mobile'?
+2025-07-15 18:32:12.461 | INFO     | __main__:on_exit:18 - 进程中断
+2025-07-15 18:32:17.742 | INFO     | __main__:serve:56 - 启动服务：127.0.0.1:50051
+2025-07-15 18:32:21.054 | ERROR    | grpc._server:_call_behavior:610 - An error has been caught in function '_call_behavior', process 'MainProcess' (16576), thread 'ThreadPoolExecutor-0_0' (21760):
+Traceback (most recent call last):
+
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1012, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x00000262EDB4F420>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 21760)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    │    └ <function Thread.run at 0x00000262EDB4F1A0>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 21760)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {}
+    │    │        │    │        └ <Thread(ThreadPoolExecutor-0_0, started daemon 21760)>
+    │    │        │    └ (<weakref at 0x00000262F0BBFAB0; to 'concurrent.futures.thread.ThreadPoolExecutor' at 0x00000262F0B9D2B0>, <_queue.SimpleQueu...
+    │    │        └ <Thread(ThreadPoolExecutor-0_0, started daemon 21760)>
+    │    └ <function _worker at 0x00000262F0B9B920>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 21760)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 93, in _worker
+    work_item.run()
+    │         └ <function _WorkItem.run at 0x00000262F0B9BA60>
+    └ <concurrent.futures.thread._WorkItem object at 0x00000262F0B9F380>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             │    │   │    │       │    └ {}
+             │    │   │    │       └ <concurrent.futures.thread._WorkItem object at 0x00000262F0B9F380>
+             │    │   │    └ (<function _unary_response_in_pool at 0x00000262F0BCEF20>, <grpc._cython.cygrpc.RequestCallEvent object at 0x00000262F0BBF5B0...
+             │    │   └ <concurrent.futures.thread._WorkItem object at 0x00000262F0B9F380>
+             │    └ <built-in method run of _contextvars.Context object at 0x00000262F0BD4BC0>
+             └ <concurrent.futures.thread._WorkItem object at 0x00000262F0B9F380>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\grpc\_server.py", line 793, in _unary_response_in_pool
+    response, proceed = _call_behavior(
+                        └ <function _call_behavior at 0x00000262F0BCEAC0>
+> File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\grpc\_server.py", line 610, in _call_behavior
+    response_or_iterator = behavior(argument, context)
+                           │        │         └ <grpc._server._Context object at 0x00000262F0B9EF90>
+                           │        └ nickName: "15922060512"
+                           │          password: "123456"
+                           │          mobile: "15922060512"
+                           │          
+                           └ <bound method UserServicer.CreateUser of <user_srv.handler.user.UserServicer object at 0x00000262F0B9EBA0>>
+
+  File "D:\python\shop_srv_test\pythonProject1\user_srv\handler\user.py", line 75, in CreateUser
+    user = User.get(User.mobile == request.Mobile)
+           │    │   │    │         └ nickName: "15922060512"
+           │    │   │    │           password: "123456"
+           │    │   │    │           mobile: "15922060512"
+           │    │   │    │           
+           │    │   │    └ <peewee.FieldAccessor object at 0x00000262F0B35220>
+           │    │   └ <Model: User>
+           │    └ <classmethod(<function Model.get at 0x00000262F0A95800>)>
+           └ <Model: User>
+
+AttributeError: Mobile. Did you mean: 'mobile'?
+2025-07-15 18:32:41.299 | INFO     | __main__:on_exit:18 - 进程中断
+2025-07-15 18:32:42.124 | INFO     | __main__:serve:56 - 启动服务：127.0.0.1:50051
+2025-07-15 19:06:55.730 | INFO     | __main__:on_exit:18 - 进程中断

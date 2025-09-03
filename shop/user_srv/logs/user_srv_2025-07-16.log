@@ -1,0 +1,1201 @@
+2025-07-16 12:58:12.167 | INFO     | __main__:serve:56 - 启动服务：127.0.0.1:50051
+2025-07-16 12:58:17.656 | ERROR    | grpc._server:_call_behavior:610 - An error has been caught in function '_call_behavior', process 'MainProcess' (9740), thread 'ThreadPoolExecutor-0_0' (12640):
+Traceback (most recent call last):
+
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 649, in connect
+    sock = socket.create_connection(
+           │      └ <function create_connection at 0x00000286E3CBA480>
+           └ <module 'socket' from 'C:\\Users\\32107\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\socket.py'>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\socket.py", line 864, in create_connection
+    raise exceptions[0]
+          └ []
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\socket.py", line 849, in create_connection
+    sock.connect(sa)
+    │    │       └ ('127.0.0.1', 3306)
+    │    └ <method 'connect' of '_socket.socket' objects>
+    └ <socket.socket [closed] fd=-1, family=2, type=1, proto=0>
+
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3263, in connect
+    self._state.set_connection(self._connect())
+    │    │      │              │    └ <function PooledDatabase._connect at 0x00000286E6990CC0>
+    │    │      │              └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+    │    │      └ <function _ConnectionState.set_connection at 0x00000286E68CA3E0>
+    │    └ <peewee._ConnectionLocal object at 0x00000286E694D070>
+    └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 83, in inner
+    return fn(self, *args, **kwargs)
+           │  │      │       └ {}
+           │  │      └ ()
+           │  └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+           └ <function PooledDatabase._connect at 0x00000286E6990C20>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 177, in _connect
+    conn = super(PooledDatabase, self)._connect()
+                 │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+                 └ <class 'playhouse.pool.PooledDatabase'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 4229, in _connect
+    conn = mysql.connect(db=self.database, autocommit=True,
+           │     │          │    └ 'mxshop_usr_srv'
+           │     │          └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+           │     └ <class 'pymysql.connections.Connection'>
+           └ <module 'pymysql' from 'D:\\python\\shop_srv_test\\pythonProject1\\.venv\\Lib\\site-packages\\pymysql\\__init__.py'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 361, in __init__
+    self.connect()
+    │    └ <function Connection.connect at 0x00000286E6893CE0>
+    └ <pymysql.connections.Connection object at 0x00000286E69EFA10>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 716, in connect
+    raise exc
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+
+pymysql.err.OperationalError: (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3321, in execute_sql
+    cursor = self.cursor()
+             │    └ <function Database.cursor at 0x00000286E68CB1A0>
+             └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3311, in cursor
+    self.connect()
+    │    └ <function PooledDatabase.connect at 0x00000286E6990B80>
+    └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 128, in connect
+    return super(PooledDatabase, self).connect(reuse_if_open)
+                 │               │             └ False
+                 │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+                 └ <class 'playhouse.pool.PooledDatabase'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3262, in connect
+    with __exception_wrapper__:
+         └ <peewee.ExceptionWrapper object at 0x00000286E68C5960>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3088, in __exit__
+    reraise(new_type, new_type(exc_value, *exc_args), traceback)
+    │       │         │        │           │          └ <traceback object at 0x00000286E6C59280>
+    │       │         │        │           └ (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         │        └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         └ <class 'peewee.OperationalError'>
+    │       └ <class 'peewee.OperationalError'>
+    └ <function reraise at 0x00000286E5FFDD00>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 196, in reraise
+    raise value.with_traceback(tb)
+          │     │              └ <traceback object at 0x00000286E6C59280>
+          │     └ <method 'with_traceback' of 'BaseException' objects>
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3263, in connect
+    self._state.set_connection(self._connect())
+    │    │      │              │    └ <function PooledDatabase._connect at 0x00000286E6990CC0>
+    │    │      │              └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+    │    │      └ <function _ConnectionState.set_connection at 0x00000286E68CA3E0>
+    │    └ <peewee._ConnectionLocal object at 0x00000286E694D070>
+    └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 83, in inner
+    return fn(self, *args, **kwargs)
+           │  │      │       └ {}
+           │  │      └ ()
+           │  └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+           └ <function PooledDatabase._connect at 0x00000286E6990C20>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 177, in _connect
+    conn = super(PooledDatabase, self)._connect()
+                 │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+                 └ <class 'playhouse.pool.PooledDatabase'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 4229, in _connect
+    conn = mysql.connect(db=self.database, autocommit=True,
+           │     │          │    └ 'mxshop_usr_srv'
+           │     │          └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+           │     └ <class 'pymysql.connections.Connection'>
+           └ <module 'pymysql' from 'D:\\python\\shop_srv_test\\pythonProject1\\.venv\\Lib\\site-packages\\pymysql\\__init__.py'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 361, in __init__
+    self.connect()
+    │    └ <function Connection.connect at 0x00000286E6893CE0>
+    └ <pymysql.connections.Connection object at 0x00000286E69EFA10>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 716, in connect
+    raise exc
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+
+peewee.OperationalError: (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1012, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x00000286E393F420>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 12640)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    │    └ <function Thread.run at 0x00000286E393F1A0>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 12640)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {}
+    │    │        │    │        └ <Thread(ThreadPoolExecutor-0_0, started daemon 12640)>
+    │    │        │    └ (<weakref at 0x00000286E6A0FB00; to 'concurrent.futures.thread.ThreadPoolExecutor' at 0x00000286E69ED2B0>, <_queue.SimpleQueu...
+    │    │        └ <Thread(ThreadPoolExecutor-0_0, started daemon 12640)>
+    │    └ <function _worker at 0x00000286E69EBCE0>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 12640)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 93, in _worker
+    work_item.run()
+    │         └ <function _WorkItem.run at 0x00000286E69EBE20>
+    └ <concurrent.futures.thread._WorkItem object at 0x00000286E69EF380>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             │    │   │    │       │    └ {}
+             │    │   │    │       └ <concurrent.futures.thread._WorkItem object at 0x00000286E69EF380>
+             │    │   │    └ (<function _unary_response_in_pool at 0x00000286E6A232E0>, <grpc._cython.cygrpc.RequestCallEvent object at 0x00000286E6A0F600...
+             │    │   └ <concurrent.futures.thread._WorkItem object at 0x00000286E69EF380>
+             │    └ <built-in method run of _contextvars.Context object at 0x00000286E571CA80>
+             └ <concurrent.futures.thread._WorkItem object at 0x00000286E69EF380>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\grpc\_server.py", line 793, in _unary_response_in_pool
+    response, proceed = _call_behavior(
+                        └ <function _call_behavior at 0x00000286E6A22E80>
+> File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\grpc\_server.py", line 610, in _call_behavior
+    response_or_iterator = behavior(argument, context)
+                           │        │         └ <grpc._server._Context object at 0x00000286E69EEF90>
+                           │        └ pn: 1
+                           │          pSize: 2
+                           │          
+                           └ <bound method UserServicer.GetUserList of <user_srv.handler.user.UserServicer object at 0x00000286E69EE7B0>>
+
+  File "D:\python\shop_srv_test\pythonProject1\user_srv\handler\user.py", line 34, in GetUserList
+    rsp.total = users.count()
+    │           │     └ <function SelectBase.count at 0x00000286E68C1800>
+    │           └ <peewee.ModelSelect object at 0x00000286E69EF4D0>
+    └
+
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 2036, in inner
+    return method(self, database, *args, **kwargs)
+           │      │     │          │       └ {}
+           │      │     │          └ ()
+           │      │     └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+           │      └ <peewee.ModelSelect object at 0x00000286E69EF4D0>
+           └ <function SelectBase.count at 0x00000286E68C1760>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 2321, in count
+    return Select([clone], [fn.COUNT(SQL('1'))]).scalar(database)
+           │       │        │        │                  └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+           │       │        │        └ <class 'peewee.SQL'>
+           │       │        └ <peewee.Function object at 0x00000286E5FA7B60>
+           │       └ <peewee.ModelSelect object at 0x00000286E69822C0>
+           └ <class 'peewee.Select'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 2036, in inner
+    return method(self, database, *args, **kwargs)
+           │      │     │          │       └ {}
+           │      │     │          └ ()
+           │      │     └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+           │      └ <peewee.Select object at 0x00000286E69EF620>
+           └ <function SelectBase.scalar at 0x00000286E68C14E0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 2301, in scalar
+    row = self.tuples().peek(database)
+          │    │             └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+          │    └ <function Node.copy.<locals>.inner at 0x00000286E68BAC00>
+          └ <peewee.Select object at 0x00000286E69EF620>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 2036, in inner
+    return method(self, database, *args, **kwargs)
+           │      │     │          │       └ {}
+           │      │     │          └ ()
+           │      │     └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+           │      └ <peewee.Select object at 0x00000286E69F1F90>
+           └ <function SelectBase.peek at 0x00000286E68C1260>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 2286, in peek
+    rows = self.execute(database)[:n]
+           │    │       │          └ 1
+           │    │       └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+           │    └ <function BaseQuery.execute at 0x00000286E68BB1A0>
+           └ <peewee.Select object at 0x00000286E69F1F90>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 2036, in inner
+    return method(self, database, *args, **kwargs)
+           │      │     │          │       └ {}
+           │      │     │          └ ()
+           │      │     └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+           │      └ <peewee.Select object at 0x00000286E69F1F90>
+           └ <function BaseQuery.execute at 0x00000286E68BB100>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 2107, in execute
+    return self._execute(database)
+           │    │        └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+           │    └ <function SelectBase._execute at 0x00000286E68C11C0>
+           └ <peewee.Select object at 0x00000286E69F1F90>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 2280, in _execute
+    cursor = database.execute(self)
+             │        │       └ <peewee.Select object at 0x00000286E69F1F90>
+             │        └ <function Database.execute at 0x00000286E68CB2E0>
+             └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3330, in execute
+    return self.execute_sql(sql, params)
+           │    │           │    └ []
+           │    │           └ 'SELECT COUNT(1) FROM (SELECT 1 FROM `user` AS `t1`) AS `_wrapped`'
+           │    └ <function ReconnectMixin.execute_sql at 0x00000286E69E8400>
+           └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\shortcuts.py", line 256, in execute_sql
+    return self._reconnect(super(ReconnectMixin, self).execute_sql, sql, params)
+           │    │                │               │                  │    └ []
+           │    │                │               │                  └ 'SELECT COUNT(1) FROM (SELECT 1 FROM `user` AS `t1`) AS `_wrapped`'
+           │    │                │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+           │    │                └ <class 'playhouse.shortcuts.ReconnectMixin'>
+           │    └ <function ReconnectMixin._reconnect at 0x00000286E69E8540>
+           └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\shortcuts.py", line 279, in _reconnect
+    raise exc
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\shortcuts.py", line 263, in _reconnect
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('SELECT COUNT(1) FROM (SELECT 1 FROM `user` AS `t1`) AS `_wrapped`', [])
+           └ <bound method Database.execute_sql of <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3320, in execute_sql
+    with __exception_wrapper__:
+         └ <peewee.ExceptionWrapper object at 0x00000286E68C5960>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3088, in __exit__
+    reraise(new_type, new_type(exc_value, *exc_args), traceback)
+    │       │         │        │           │          └ <traceback object at 0x00000286E6C59A40>
+    │       │         │        │           └ (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         │        └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         └ <class 'peewee.OperationalError'>
+    │       └ <class 'peewee.OperationalError'>
+    └ <function reraise at 0x00000286E5FFDD00>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 196, in reraise
+    raise value.with_traceback(tb)
+          │     │              └ <traceback object at 0x00000286E6C59A40>
+          │     └ <method 'with_traceback' of 'BaseException' objects>
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3321, in execute_sql
+    cursor = self.cursor()
+             │    └ <function Database.cursor at 0x00000286E68CB1A0>
+             └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3311, in cursor
+    self.connect()
+    │    └ <function PooledDatabase.connect at 0x00000286E6990B80>
+    └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 128, in connect
+    return super(PooledDatabase, self).connect(reuse_if_open)
+                 │               │             └ False
+                 │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+                 └ <class 'playhouse.pool.PooledDatabase'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3262, in connect
+    with __exception_wrapper__:
+         └ <peewee.ExceptionWrapper object at 0x00000286E68C5960>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3088, in __exit__
+    reraise(new_type, new_type(exc_value, *exc_args), traceback)
+    │       │         │        │           │          └ <traceback object at 0x00000286E6C59280>
+    │       │         │        │           └ (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         │        └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         └ <class 'peewee.OperationalError'>
+    │       └ <class 'peewee.OperationalError'>
+    └ <function reraise at 0x00000286E5FFDD00>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 196, in reraise
+    raise value.with_traceback(tb)
+          │     │              └ <traceback object at 0x00000286E6C59280>
+          │     └ <method 'with_traceback' of 'BaseException' objects>
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3263, in connect
+    self._state.set_connection(self._connect())
+    │    │      │              │    └ <function PooledDatabase._connect at 0x00000286E6990CC0>
+    │    │      │              └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+    │    │      └ <function _ConnectionState.set_connection at 0x00000286E68CA3E0>
+    │    └ <peewee._ConnectionLocal object at 0x00000286E694D070>
+    └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 83, in inner
+    return fn(self, *args, **kwargs)
+           │  │      │       └ {}
+           │  │      └ ()
+           │  └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+           └ <function PooledDatabase._connect at 0x00000286E6990C20>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 177, in _connect
+    conn = super(PooledDatabase, self)._connect()
+                 │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+                 └ <class 'playhouse.pool.PooledDatabase'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 4229, in _connect
+    conn = mysql.connect(db=self.database, autocommit=True,
+           │     │          │    └ 'mxshop_usr_srv'
+           │     │          └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x00000286E690F770>
+           │     └ <class 'pymysql.connections.Connection'>
+           └ <module 'pymysql' from 'D:\\python\\shop_srv_test\\pythonProject1\\.venv\\Lib\\site-packages\\pymysql\\__init__.py'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 361, in __init__
+    self.connect()
+    │    └ <function Connection.connect at 0x00000286E6893CE0>
+    └ <pymysql.connections.Connection object at 0x00000286E69EFA10>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 716, in connect
+    raise exc
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+
+peewee.OperationalError: (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+2025-07-16 13:01:15.163 | INFO     | __main__:on_exit:18 - 进程中断
+2025-07-16 13:01:15.644 | INFO     | __main__:serve:56 - 启动服务：127.0.0.1:50051
+2025-07-16 13:03:16.693 | INFO     | __main__:on_exit:18 - 进程中断
+2025-07-16 13:03:22.750 | INFO     | __main__:serve:56 - 启动服务：127.0.0.1:50051
+2025-07-16 13:03:28.420 | INFO     | user_srv.handler.user:GetUserList:39 - pSize参数：3
+2025-07-16 13:03:28.420 | INFO     | user_srv.handler.user:GetUserList:40 - pn参数：1
+2025-07-16 13:05:01.043 | INFO     | __main__:on_exit:18 - 进程中断
+2025-07-16 13:05:02.264 | INFO     | __main__:serve:56 - 启动服务：127.0.0.1:50051
+2025-07-16 13:05:05.893 | INFO     | user_srv.handler.user:GetUserList:49 - rsp值：[id: 1
+passWord: "$pbkdf2-sha256$29000$3/v//7/3vpeydm6NsXbO2Q$CBwZaKoztodA6Vfsv/sdgqTj4EVMP2OnJc7JEUbFxuw"
+mobile: "15922060530"
+nickName: "bobby0"
+birthDay: 1752508800
+role: 1
+, id: 2
+passWord: "$pbkdf2-sha256$29000$JGQMoTRGyFmrNWZMaY0x5g$8St6QUpKE/U1dfjSDROm0h4TcWOejSv//jAoQmOgk/E"
+mobile: "15922060531"
+nickName: "bobby1"
+birthDay: 1751990400
+role: 1
+, id: 3
+passWord: "$pbkdf2-sha256$29000$rlWqNUaI0RrjvHdO6f0fow$I.3wJa35Fzy2z0g1c5IAAm3dtCzEPbubWhYGCWtx.r4"
+mobile: "15922060532"
+nickName: "bobby2"
+birthDay: 1751904000
+role: 1
+]
+2025-07-16 13:06:09.637 | INFO     | user_srv.handler.user:GetUserList:49 - rsp值：[id: 1
+passWord: "$pbkdf2-sha256$29000$3/v//7/3vpeydm6NsXbO2Q$CBwZaKoztodA6Vfsv/sdgqTj4EVMP2OnJc7JEUbFxuw"
+mobile: "15922060530"
+nickName: "bobby0"
+birthDay: 1752508800
+role: 1
+, id: 2
+passWord: "$pbkdf2-sha256$29000$JGQMoTRGyFmrNWZMaY0x5g$8St6QUpKE/U1dfjSDROm0h4TcWOejSv//jAoQmOgk/E"
+mobile: "15922060531"
+nickName: "bobby1"
+birthDay: 1751990400
+role: 1
+, id: 3
+passWord: "$pbkdf2-sha256$29000$rlWqNUaI0RrjvHdO6f0fow$I.3wJa35Fzy2z0g1c5IAAm3dtCzEPbubWhYGCWtx.r4"
+mobile: "15922060532"
+nickName: "bobby2"
+birthDay: 1751904000
+role: 1
+]
+2025-07-16 13:08:46.199 | INFO     | user_srv.handler.user:GetUserList:49 - rsp值：[id: 1
+passWord: "$pbkdf2-sha256$29000$3/v//7/3vpeydm6NsXbO2Q$CBwZaKoztodA6Vfsv/sdgqTj4EVMP2OnJc7JEUbFxuw"
+mobile: "15922060530"
+nickName: "bobby0"
+birthDay: 1752508800
+role: 1
+, id: 2
+passWord: "$pbkdf2-sha256$29000$JGQMoTRGyFmrNWZMaY0x5g$8St6QUpKE/U1dfjSDROm0h4TcWOejSv//jAoQmOgk/E"
+mobile: "15922060531"
+nickName: "bobby1"
+birthDay: 1751990400
+role: 1
+, id: 3
+passWord: "$pbkdf2-sha256$29000$rlWqNUaI0RrjvHdO6f0fow$I.3wJa35Fzy2z0g1c5IAAm3dtCzEPbubWhYGCWtx.r4"
+mobile: "15922060532"
+nickName: "bobby2"
+birthDay: 1751904000
+role: 1
+]
+2025-07-16 13:16:45.998 | INFO     | user_srv.handler.user:GetUserList:49 - rsp值：[id: 1
+passWord: "$pbkdf2-sha256$29000$3/v//7/3vpeydm6NsXbO2Q$CBwZaKoztodA6Vfsv/sdgqTj4EVMP2OnJc7JEUbFxuw"
+mobile: "15922060530"
+nickName: "bobby0"
+birthDay: 1752508800
+role: 1
+, id: 2
+passWord: "$pbkdf2-sha256$29000$JGQMoTRGyFmrNWZMaY0x5g$8St6QUpKE/U1dfjSDROm0h4TcWOejSv//jAoQmOgk/E"
+mobile: "15922060531"
+nickName: "bobby1"
+birthDay: 1751990400
+role: 1
+, id: 3
+passWord: "$pbkdf2-sha256$29000$rlWqNUaI0RrjvHdO6f0fow$I.3wJa35Fzy2z0g1c5IAAm3dtCzEPbubWhYGCWtx.r4"
+mobile: "15922060532"
+nickName: "bobby2"
+birthDay: 1751904000
+role: 1
+]
+2025-07-16 13:23:41.649 | INFO     | user_srv.handler.user:GetUserList:49 - rsp值：[id: 1
+passWord: "$pbkdf2-sha256$29000$3/v//7/3vpeydm6NsXbO2Q$CBwZaKoztodA6Vfsv/sdgqTj4EVMP2OnJc7JEUbFxuw"
+mobile: "15922060530"
+nickName: "bobby0"
+birthDay: 1752508800
+role: 1
+, id: 2
+passWord: "$pbkdf2-sha256$29000$JGQMoTRGyFmrNWZMaY0x5g$8St6QUpKE/U1dfjSDROm0h4TcWOejSv//jAoQmOgk/E"
+mobile: "15922060531"
+nickName: "bobby1"
+birthDay: 1751990400
+role: 1
+, id: 3
+passWord: "$pbkdf2-sha256$29000$rlWqNUaI0RrjvHdO6f0fow$I.3wJa35Fzy2z0g1c5IAAm3dtCzEPbubWhYGCWtx.r4"
+mobile: "15922060532"
+nickName: "bobby2"
+birthDay: 1751904000
+role: 1
+]
+2025-07-16 13:24:50.975 | INFO     | user_srv.handler.user:GetUserList:49 - rsp值：[id: 1
+passWord: "$pbkdf2-sha256$29000$3/v//7/3vpeydm6NsXbO2Q$CBwZaKoztodA6Vfsv/sdgqTj4EVMP2OnJc7JEUbFxuw"
+mobile: "15922060530"
+nickName: "bobby0"
+birthDay: 1752508800
+role: 1
+, id: 2
+passWord: "$pbkdf2-sha256$29000$JGQMoTRGyFmrNWZMaY0x5g$8St6QUpKE/U1dfjSDROm0h4TcWOejSv//jAoQmOgk/E"
+mobile: "15922060531"
+nickName: "bobby1"
+birthDay: 1751990400
+role: 1
+, id: 3
+passWord: "$pbkdf2-sha256$29000$rlWqNUaI0RrjvHdO6f0fow$I.3wJa35Fzy2z0g1c5IAAm3dtCzEPbubWhYGCWtx.r4"
+mobile: "15922060532"
+nickName: "bobby2"
+birthDay: 1751904000
+role: 1
+]
+2025-07-16 15:09:47.280 | INFO     | user_srv.handler.user:GetUserList:49 - rsp值：[id: 1
+passWord: "$pbkdf2-sha256$29000$3/v//7/3vpeydm6NsXbO2Q$CBwZaKoztodA6Vfsv/sdgqTj4EVMP2OnJc7JEUbFxuw"
+mobile: "15922060530"
+nickName: "bobby0"
+birthDay: 1752508800
+role: 1
+, id: 2
+passWord: "$pbkdf2-sha256$29000$JGQMoTRGyFmrNWZMaY0x5g$8St6QUpKE/U1dfjSDROm0h4TcWOejSv//jAoQmOgk/E"
+mobile: "15922060531"
+nickName: "bobby1"
+birthDay: 1751990400
+role: 1
+]
+2025-07-16 15:10:25.724 | INFO     | user_srv.handler.user:GetUserList:49 - rsp值：[id: 1
+passWord: "$pbkdf2-sha256$29000$3/v//7/3vpeydm6NsXbO2Q$CBwZaKoztodA6Vfsv/sdgqTj4EVMP2OnJc7JEUbFxuw"
+mobile: "15922060530"
+nickName: "bobby0"
+birthDay: 1752508800
+role: 1
+, id: 2
+passWord: "$pbkdf2-sha256$29000$JGQMoTRGyFmrNWZMaY0x5g$8St6QUpKE/U1dfjSDROm0h4TcWOejSv//jAoQmOgk/E"
+mobile: "15922060531"
+nickName: "bobby1"
+birthDay: 1751990400
+role: 1
+]
+2025-07-16 15:11:15.018 | INFO     | user_srv.handler.user:GetUserList:49 - rsp值：[id: 1
+passWord: "$pbkdf2-sha256$29000$3/v//7/3vpeydm6NsXbO2Q$CBwZaKoztodA6Vfsv/sdgqTj4EVMP2OnJc7JEUbFxuw"
+mobile: "15922060530"
+nickName: "bobby0"
+birthDay: 1752508800
+role: 1
+, id: 2
+passWord: "$pbkdf2-sha256$29000$JGQMoTRGyFmrNWZMaY0x5g$8St6QUpKE/U1dfjSDROm0h4TcWOejSv//jAoQmOgk/E"
+mobile: "15922060531"
+nickName: "bobby1"
+birthDay: 1751990400
+role: 1
+]
+2025-07-16 15:11:39.670 | INFO     | user_srv.handler.user:GetUserList:49 - rsp值：[id: 1
+passWord: "$pbkdf2-sha256$29000$3/v//7/3vpeydm6NsXbO2Q$CBwZaKoztodA6Vfsv/sdgqTj4EVMP2OnJc7JEUbFxuw"
+mobile: "15922060530"
+nickName: "bobby0"
+birthDay: 1752508800
+role: 1
+, id: 2
+passWord: "$pbkdf2-sha256$29000$JGQMoTRGyFmrNWZMaY0x5g$8St6QUpKE/U1dfjSDROm0h4TcWOejSv//jAoQmOgk/E"
+mobile: "15922060531"
+nickName: "bobby1"
+birthDay: 1751990400
+role: 1
+, id: 3
+passWord: "$pbkdf2-sha256$29000$rlWqNUaI0RrjvHdO6f0fow$I.3wJa35Fzy2z0g1c5IAAm3dtCzEPbubWhYGCWtx.r4"
+mobile: "15922060532"
+nickName: "bobby2"
+birthDay: 1751904000
+role: 1
+, id: 4
+passWord: "$pbkdf2-sha256$29000$gJDSOofQmrPWGkNo7V3LmQ$OgSFNQ.DyjDRecwRJalDP29ApPcUF7/DxiToFh0K7go"
+mobile: "15922060533"
+nickName: "bobby3"
+birthDay: 1751472000
+role: 1
+]
+2025-07-16 15:11:49.238 | INFO     | user_srv.handler.user:GetUserList:49 - rsp值：[id: 1
+passWord: "$pbkdf2-sha256$29000$3/v//7/3vpeydm6NsXbO2Q$CBwZaKoztodA6Vfsv/sdgqTj4EVMP2OnJc7JEUbFxuw"
+mobile: "15922060530"
+nickName: "bobby0"
+birthDay: 1752508800
+role: 1
+, id: 2
+passWord: "$pbkdf2-sha256$29000$JGQMoTRGyFmrNWZMaY0x5g$8St6QUpKE/U1dfjSDROm0h4TcWOejSv//jAoQmOgk/E"
+mobile: "15922060531"
+nickName: "bobby1"
+birthDay: 1751990400
+role: 1
+, id: 3
+passWord: "$pbkdf2-sha256$29000$rlWqNUaI0RrjvHdO6f0fow$I.3wJa35Fzy2z0g1c5IAAm3dtCzEPbubWhYGCWtx.r4"
+mobile: "15922060532"
+nickName: "bobby2"
+birthDay: 1751904000
+role: 1
+, id: 4
+passWord: "$pbkdf2-sha256$29000$gJDSOofQmrPWGkNo7V3LmQ$OgSFNQ.DyjDRecwRJalDP29ApPcUF7/DxiToFh0K7go"
+mobile: "15922060533"
+nickName: "bobby3"
+birthDay: 1751472000
+role: 1
+]
+2025-07-16 15:12:26.589 | INFO     | user_srv.handler.user:GetUserList:49 - rsp值：[id: 1
+passWord: "$pbkdf2-sha256$29000$3/v//7/3vpeydm6NsXbO2Q$CBwZaKoztodA6Vfsv/sdgqTj4EVMP2OnJc7JEUbFxuw"
+mobile: "15922060530"
+nickName: "bobby0"
+birthDay: 1752508800
+role: 1
+, id: 2
+passWord: "$pbkdf2-sha256$29000$JGQMoTRGyFmrNWZMaY0x5g$8St6QUpKE/U1dfjSDROm0h4TcWOejSv//jAoQmOgk/E"
+mobile: "15922060531"
+nickName: "bobby1"
+birthDay: 1751990400
+role: 1
+, id: 3
+passWord: "$pbkdf2-sha256$29000$rlWqNUaI0RrjvHdO6f0fow$I.3wJa35Fzy2z0g1c5IAAm3dtCzEPbubWhYGCWtx.r4"
+mobile: "15922060532"
+nickName: "bobby2"
+birthDay: 1751904000
+role: 1
+, id: 4
+passWord: "$pbkdf2-sha256$29000$gJDSOofQmrPWGkNo7V3LmQ$OgSFNQ.DyjDRecwRJalDP29ApPcUF7/DxiToFh0K7go"
+mobile: "15922060533"
+nickName: "bobby3"
+birthDay: 1751472000
+role: 1
+]
+2025-07-16 15:12:31.375 | INFO     | user_srv.handler.user:GetUserList:49 - rsp值：[id: 1
+passWord: "$pbkdf2-sha256$29000$3/v//7/3vpeydm6NsXbO2Q$CBwZaKoztodA6Vfsv/sdgqTj4EVMP2OnJc7JEUbFxuw"
+mobile: "15922060530"
+nickName: "bobby0"
+birthDay: 1752508800
+role: 1
+, id: 2
+passWord: "$pbkdf2-sha256$29000$JGQMoTRGyFmrNWZMaY0x5g$8St6QUpKE/U1dfjSDROm0h4TcWOejSv//jAoQmOgk/E"
+mobile: "15922060531"
+nickName: "bobby1"
+birthDay: 1751990400
+role: 1
+, id: 3
+passWord: "$pbkdf2-sha256$29000$rlWqNUaI0RrjvHdO6f0fow$I.3wJa35Fzy2z0g1c5IAAm3dtCzEPbubWhYGCWtx.r4"
+mobile: "15922060532"
+nickName: "bobby2"
+birthDay: 1751904000
+role: 1
+, id: 4
+passWord: "$pbkdf2-sha256$29000$gJDSOofQmrPWGkNo7V3LmQ$OgSFNQ.DyjDRecwRJalDP29ApPcUF7/DxiToFh0K7go"
+mobile: "15922060533"
+nickName: "bobby3"
+birthDay: 1751472000
+role: 1
+]
+2025-07-16 15:13:19.093 | INFO     | __main__:on_exit:18 - 进程中断
+2025-07-16 15:13:20.598 | INFO     | __main__:serve:56 - 启动服务：127.0.0.1:50051
+2025-07-16 18:46:10.075 | INFO     | __main__:on_exit:18 - 进程中断
+2025-07-16 22:44:00.666 | INFO     | __main__:serve:56 - 启动服务：127.0.0.1:50051
+2025-07-16 22:54:30.943 | ERROR    | grpc._server:_call_behavior:610 - An error has been caught in function '_call_behavior', process 'MainProcess' (23396), thread 'ThreadPoolExecutor-0_0' (14936):
+Traceback (most recent call last):
+
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 649, in connect
+    sock = socket.create_connection(
+           │      └ <function create_connection at 0x0000023F0864A480>
+           └ <module 'socket' from 'C:\\Users\\32107\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\socket.py'>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\socket.py", line 864, in create_connection
+    raise exceptions[0]
+          └ []
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\socket.py", line 849, in create_connection
+    sock.connect(sa)
+    │    │       └ ('127.0.0.1', 3306)
+    │    └ <method 'connect' of '_socket.socket' objects>
+    └ <socket.socket [closed] fd=-1, family=2, type=1, proto=0>
+
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3263, in connect
+    self._state.set_connection(self._connect())
+    │    │      │              │    └ <function PooledDatabase._connect at 0x0000023F0B418EA0>
+    │    │      │              └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+    │    │      └ <function _ConnectionState.set_connection at 0x0000023F0B34E5C0>
+    │    └ <peewee._ConnectionLocal object at 0x0000023F0B3D51F0>
+    └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 83, in inner
+    return fn(self, *args, **kwargs)
+           │  │      │       └ {}
+           │  │      └ ()
+           │  └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           └ <function PooledDatabase._connect at 0x0000023F0B418E00>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 177, in _connect
+    conn = super(PooledDatabase, self)._connect()
+                 │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+                 └ <class 'playhouse.pool.PooledDatabase'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 4229, in _connect
+    conn = mysql.connect(db=self.database, autocommit=True,
+           │     │          │    └ 'mxshop_usr_srv'
+           │     │          └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           │     └ <class 'pymysql.connections.Connection'>
+           └ <module 'pymysql' from 'D:\\python\\shop_srv_test\\pythonProject1\\.venv\\Lib\\site-packages\\pymysql\\__init__.py'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 361, in __init__
+    self.connect()
+    │    └ <function Connection.connect at 0x0000023F0B31BEC0>
+    └ <pymysql.connections.Connection object at 0x0000023F0B46F770>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 716, in connect
+    raise exc
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+
+pymysql.err.OperationalError: (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3321, in execute_sql
+    cursor = self.cursor()
+             │    └ <function Database.cursor at 0x0000023F0B34F380>
+             └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3311, in cursor
+    self.connect()
+    │    └ <function PooledDatabase.connect at 0x0000023F0B418D60>
+    └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 128, in connect
+    return super(PooledDatabase, self).connect(reuse_if_open)
+                 │               │             └ False
+                 │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+                 └ <class 'playhouse.pool.PooledDatabase'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3262, in connect
+    with __exception_wrapper__:
+         └ <peewee.ExceptionWrapper object at 0x0000023F0B345C60>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3088, in __exit__
+    reraise(new_type, new_type(exc_value, *exc_args), traceback)
+    │       │         │        │           │          └ <traceback object at 0x0000023F0B5D65C0>
+    │       │         │        │           └ (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         │        └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         └ <class 'peewee.OperationalError'>
+    │       └ <class 'peewee.OperationalError'>
+    └ <function reraise at 0x0000023F0AA75EE0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 196, in reraise
+    raise value.with_traceback(tb)
+          │     │              └ <traceback object at 0x0000023F0B5D65C0>
+          │     └ <method 'with_traceback' of 'BaseException' objects>
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3263, in connect
+    self._state.set_connection(self._connect())
+    │    │      │              │    └ <function PooledDatabase._connect at 0x0000023F0B418EA0>
+    │    │      │              └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+    │    │      └ <function _ConnectionState.set_connection at 0x0000023F0B34E5C0>
+    │    └ <peewee._ConnectionLocal object at 0x0000023F0B3D51F0>
+    └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 83, in inner
+    return fn(self, *args, **kwargs)
+           │  │      │       └ {}
+           │  │      └ ()
+           │  └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           └ <function PooledDatabase._connect at 0x0000023F0B418E00>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 177, in _connect
+    conn = super(PooledDatabase, self)._connect()
+                 │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+                 └ <class 'playhouse.pool.PooledDatabase'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 4229, in _connect
+    conn = mysql.connect(db=self.database, autocommit=True,
+           │     │          │    └ 'mxshop_usr_srv'
+           │     │          └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           │     └ <class 'pymysql.connections.Connection'>
+           └ <module 'pymysql' from 'D:\\python\\shop_srv_test\\pythonProject1\\.venv\\Lib\\site-packages\\pymysql\\__init__.py'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 361, in __init__
+    self.connect()
+    │    └ <function Connection.connect at 0x0000023F0B31BEC0>
+    └ <pymysql.connections.Connection object at 0x0000023F0B46F770>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 716, in connect
+    raise exc
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+
+peewee.OperationalError: (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1012, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x0000023F082AF420>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 14936)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    │    └ <function Thread.run at 0x0000023F082AF1A0>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 14936)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {}
+    │    │        │    │        └ <Thread(ThreadPoolExecutor-0_0, started daemon 14936)>
+    │    │        │    └ (<weakref at 0x0000023F0B48FDD0; to 'concurrent.futures.thread.ThreadPoolExecutor' at 0x0000023F0B46D400>, <_queue.SimpleQueu...
+    │    │        └ <Thread(ThreadPoolExecutor-0_0, started daemon 14936)>
+    │    └ <function _worker at 0x0000023F0B4842C0>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 14936)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 93, in _worker
+    work_item.run()
+    │         └ <function _WorkItem.run at 0x0000023F0B484400>
+    └ <concurrent.futures.thread._WorkItem object at 0x0000023F0B46F4D0>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             │    │   │    │       │    └ {}
+             │    │   │    │       └ <concurrent.futures.thread._WorkItem object at 0x0000023F0B46F4D0>
+             │    │   │    └ (<function _unary_response_in_pool at 0x0000023F0B4A3880>, <grpc._cython.cygrpc.RequestCallEvent object at 0x0000023F0B48F8D0...
+             │    │   └ <concurrent.futures.thread._WorkItem object at 0x0000023F0B46F4D0>
+             │    └ <built-in method run of _contextvars.Context object at 0x0000023F0B4A5780>
+             └ <concurrent.futures.thread._WorkItem object at 0x0000023F0B46F4D0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\grpc\_server.py", line 793, in _unary_response_in_pool
+    response, proceed = _call_behavior(
+                        └ <function _call_behavior at 0x0000023F0B4A3420>
+> File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\grpc\_server.py", line 610, in _call_behavior
+    response_or_iterator = behavior(argument, context)
+                           │        │         └ <grpc._server._Context object at 0x0000023F0B46F0E0>
+                           │        └ mobile: "15822060532"
+                           │          
+                           └ <bound method UserServicer.GetUserByMobile of <user_srv.handler.user.UserServicer object at 0x0000023F0B46E900>>
+
+  File "D:\python\shop_srv_test\pythonProject1\user_srv\handler\user.py", line 65, in GetUserByMobile
+    user = User.get(User.mobile == request.mobile)
+           │    │   │    │         └ mobile: "15822060532"
+           │    │   │    │           
+           │    │   │    └ <peewee.FieldAccessor object at 0x0000023F0B401350>
+           │    │   └ <Model: User>
+           │    └ <classmethod(<function Model.get at 0x0000023F0B3799E0>)>
+           └ <Model: User>
+
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 6840, in get
+    return sq.get()
+           │  └ <function BaseModelSelect.get at 0x0000023F0B380040>
+           └ <peewee.ModelSelect object at 0x0000023F0B4720D0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 7297, in get
+    return clone.execute(database)[0]
+           │     │       └ None
+           │     └ <function BaseQuery.execute at 0x0000023F0B343380>
+           └ <peewee.ModelSelect object at 0x0000023F0B472210>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 2036, in inner
+    return method(self, database, *args, **kwargs)
+           │      │     │          │       └ {}
+           │      │     │          └ ()
+           │      │     └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           │      └ <peewee.ModelSelect object at 0x0000023F0B472210>
+           └ <function BaseQuery.execute at 0x0000023F0B3432E0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 2107, in execute
+    return self._execute(database)
+           │    │        └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           │    └ <function SelectBase._execute at 0x0000023F0B3493A0>
+           └ <peewee.ModelSelect object at 0x0000023F0B472210>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 2280, in _execute
+    cursor = database.execute(self)
+             │        │       └ <peewee.ModelSelect object at 0x0000023F0B472210>
+             │        └ <function Database.execute at 0x0000023F0B34F4C0>
+             └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3330, in execute
+    return self.execute_sql(sql, params)
+           │    │           │    └ ['15822060532', 1, 0]
+           │    │           └ 'SELECT `t1`.`id`, `t1`.`mobile`, `t1`.`password`, `t1`.`nick_name`, `t1`.`head_url`, `t1`.`birthday`, `t1`.`address`, `t1`.`...
+           │    └ <function ReconnectMixin.execute_sql at 0x0000023F0B4685E0>
+           └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\shortcuts.py", line 256, in execute_sql
+    return self._reconnect(super(ReconnectMixin, self).execute_sql, sql, params)
+           │    │                │               │                  │    └ ['15822060532', 1, 0]
+           │    │                │               │                  └ 'SELECT `t1`.`id`, `t1`.`mobile`, `t1`.`password`, `t1`.`nick_name`, `t1`.`head_url`, `t1`.`birthday`, `t1`.`address`, `t1`.`...
+           │    │                │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           │    │                └ <class 'playhouse.shortcuts.ReconnectMixin'>
+           │    └ <function ReconnectMixin._reconnect at 0x0000023F0B468720>
+           └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\shortcuts.py", line 279, in _reconnect
+    raise exc
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\shortcuts.py", line 263, in _reconnect
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('SELECT `t1`.`id`, `t1`.`mobile`, `t1`.`password`, `t1`.`nick_name`, `t1`.`head_url`, `t1`.`birthday`, `t1`.`address`, `t1`....
+           └ <bound method Database.execute_sql of <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3320, in execute_sql
+    with __exception_wrapper__:
+         └ <peewee.ExceptionWrapper object at 0x0000023F0B345C60>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3088, in __exit__
+    reraise(new_type, new_type(exc_value, *exc_args), traceback)
+    │       │         │        │           │          └ <traceback object at 0x0000023F0B5D63C0>
+    │       │         │        │           └ (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         │        └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         └ <class 'peewee.OperationalError'>
+    │       └ <class 'peewee.OperationalError'>
+    └ <function reraise at 0x0000023F0AA75EE0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 196, in reraise
+    raise value.with_traceback(tb)
+          │     │              └ <traceback object at 0x0000023F0B5D63C0>
+          │     └ <method 'with_traceback' of 'BaseException' objects>
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3321, in execute_sql
+    cursor = self.cursor()
+             │    └ <function Database.cursor at 0x0000023F0B34F380>
+             └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3311, in cursor
+    self.connect()
+    │    └ <function PooledDatabase.connect at 0x0000023F0B418D60>
+    └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 128, in connect
+    return super(PooledDatabase, self).connect(reuse_if_open)
+                 │               │             └ False
+                 │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+                 └ <class 'playhouse.pool.PooledDatabase'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3262, in connect
+    with __exception_wrapper__:
+         └ <peewee.ExceptionWrapper object at 0x0000023F0B345C60>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3088, in __exit__
+    reraise(new_type, new_type(exc_value, *exc_args), traceback)
+    │       │         │        │           │          └ <traceback object at 0x0000023F0B5D65C0>
+    │       │         │        │           └ (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         │        └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         └ <class 'peewee.OperationalError'>
+    │       └ <class 'peewee.OperationalError'>
+    └ <function reraise at 0x0000023F0AA75EE0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 196, in reraise
+    raise value.with_traceback(tb)
+          │     │              └ <traceback object at 0x0000023F0B5D65C0>
+          │     └ <method 'with_traceback' of 'BaseException' objects>
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3263, in connect
+    self._state.set_connection(self._connect())
+    │    │      │              │    └ <function PooledDatabase._connect at 0x0000023F0B418EA0>
+    │    │      │              └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+    │    │      └ <function _ConnectionState.set_connection at 0x0000023F0B34E5C0>
+    │    └ <peewee._ConnectionLocal object at 0x0000023F0B3D51F0>
+    └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 83, in inner
+    return fn(self, *args, **kwargs)
+           │  │      │       └ {}
+           │  │      └ ()
+           │  └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           └ <function PooledDatabase._connect at 0x0000023F0B418E00>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 177, in _connect
+    conn = super(PooledDatabase, self)._connect()
+                 │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+                 └ <class 'playhouse.pool.PooledDatabase'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 4229, in _connect
+    conn = mysql.connect(db=self.database, autocommit=True,
+           │     │          │    └ 'mxshop_usr_srv'
+           │     │          └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           │     └ <class 'pymysql.connections.Connection'>
+           └ <module 'pymysql' from 'D:\\python\\shop_srv_test\\pythonProject1\\.venv\\Lib\\site-packages\\pymysql\\__init__.py'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 361, in __init__
+    self.connect()
+    │    └ <function Connection.connect at 0x0000023F0B31BEC0>
+    └ <pymysql.connections.Connection object at 0x0000023F0B46F770>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 716, in connect
+    raise exc
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+
+peewee.OperationalError: (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+2025-07-16 22:55:21.696 | ERROR    | grpc._server:_call_behavior:610 - An error has been caught in function '_call_behavior', process 'MainProcess' (23396), thread 'ThreadPoolExecutor-0_0' (14936):
+Traceback (most recent call last):
+
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 649, in connect
+    sock = socket.create_connection(
+           │      └ <function create_connection at 0x0000023F0864A480>
+           └ <module 'socket' from 'C:\\Users\\32107\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\socket.py'>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\socket.py", line 864, in create_connection
+    raise exceptions[0]
+          └ []
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\socket.py", line 849, in create_connection
+    sock.connect(sa)
+    │    │       └ ('127.0.0.1', 3306)
+    │    └ <method 'connect' of '_socket.socket' objects>
+    └ <socket.socket [closed] fd=-1, family=2, type=1, proto=0>
+
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3263, in connect
+    self._state.set_connection(self._connect())
+    │    │      │              │    └ <function PooledDatabase._connect at 0x0000023F0B418EA0>
+    │    │      │              └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+    │    │      └ <function _ConnectionState.set_connection at 0x0000023F0B34E5C0>
+    │    └ <peewee._ConnectionLocal object at 0x0000023F0B3D51F0>
+    └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 83, in inner
+    return fn(self, *args, **kwargs)
+           │  │      │       └ {}
+           │  │      └ ()
+           │  └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           └ <function PooledDatabase._connect at 0x0000023F0B418E00>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 177, in _connect
+    conn = super(PooledDatabase, self)._connect()
+                 │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+                 └ <class 'playhouse.pool.PooledDatabase'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 4229, in _connect
+    conn = mysql.connect(db=self.database, autocommit=True,
+           │     │          │    └ 'mxshop_usr_srv'
+           │     │          └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           │     └ <class 'pymysql.connections.Connection'>
+           └ <module 'pymysql' from 'D:\\python\\shop_srv_test\\pythonProject1\\.venv\\Lib\\site-packages\\pymysql\\__init__.py'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 361, in __init__
+    self.connect()
+    │    └ <function Connection.connect at 0x0000023F0B31BEC0>
+    └ <pymysql.connections.Connection object at 0x0000023F0B473110>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 716, in connect
+    raise exc
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+
+pymysql.err.OperationalError: (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3321, in execute_sql
+    cursor = self.cursor()
+             │    └ <function Database.cursor at 0x0000023F0B34F380>
+             └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3311, in cursor
+    self.connect()
+    │    └ <function PooledDatabase.connect at 0x0000023F0B418D60>
+    └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 128, in connect
+    return super(PooledDatabase, self).connect(reuse_if_open)
+                 │               │             └ False
+                 │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+                 └ <class 'playhouse.pool.PooledDatabase'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3262, in connect
+    with __exception_wrapper__:
+         └ <peewee.ExceptionWrapper object at 0x0000023F0B345C60>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3088, in __exit__
+    reraise(new_type, new_type(exc_value, *exc_args), traceback)
+    │       │         │        │           │          └ <traceback object at 0x0000023F0B6D1600>
+    │       │         │        │           └ (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         │        └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         └ <class 'peewee.OperationalError'>
+    │       └ <class 'peewee.OperationalError'>
+    └ <function reraise at 0x0000023F0AA75EE0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 196, in reraise
+    raise value.with_traceback(tb)
+          │     │              └ <traceback object at 0x0000023F0B6D1600>
+          │     └ <method 'with_traceback' of 'BaseException' objects>
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3263, in connect
+    self._state.set_connection(self._connect())
+    │    │      │              │    └ <function PooledDatabase._connect at 0x0000023F0B418EA0>
+    │    │      │              └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+    │    │      └ <function _ConnectionState.set_connection at 0x0000023F0B34E5C0>
+    │    └ <peewee._ConnectionLocal object at 0x0000023F0B3D51F0>
+    └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 83, in inner
+    return fn(self, *args, **kwargs)
+           │  │      │       └ {}
+           │  │      └ ()
+           │  └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           └ <function PooledDatabase._connect at 0x0000023F0B418E00>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 177, in _connect
+    conn = super(PooledDatabase, self)._connect()
+                 │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+                 └ <class 'playhouse.pool.PooledDatabase'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 4229, in _connect
+    conn = mysql.connect(db=self.database, autocommit=True,
+           │     │          │    └ 'mxshop_usr_srv'
+           │     │          └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           │     └ <class 'pymysql.connections.Connection'>
+           └ <module 'pymysql' from 'D:\\python\\shop_srv_test\\pythonProject1\\.venv\\Lib\\site-packages\\pymysql\\__init__.py'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 361, in __init__
+    self.connect()
+    │    └ <function Connection.connect at 0x0000023F0B31BEC0>
+    └ <pymysql.connections.Connection object at 0x0000023F0B473110>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 716, in connect
+    raise exc
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+
+peewee.OperationalError: (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1012, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x0000023F082AF420>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 14936)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    │    └ <function Thread.run at 0x0000023F082AF1A0>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 14936)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {}
+    │    │        │    │        └ <Thread(ThreadPoolExecutor-0_0, started daemon 14936)>
+    │    │        │    └ (<weakref at 0x0000023F0B48FDD0; to 'concurrent.futures.thread.ThreadPoolExecutor' at 0x0000023F0B46D400>, <_queue.SimpleQueu...
+    │    │        └ <Thread(ThreadPoolExecutor-0_0, started daemon 14936)>
+    │    └ <function _worker at 0x0000023F0B4842C0>
+    └ <Thread(ThreadPoolExecutor-0_0, started daemon 14936)>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 93, in _worker
+    work_item.run()
+    │         └ <function _WorkItem.run at 0x0000023F0B484400>
+    └ <concurrent.futures.thread._WorkItem object at 0x0000023F0B472D50>
+  File "C:\Users\32107\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             │    │   │    │       │    └ {}
+             │    │   │    │       └ <concurrent.futures.thread._WorkItem object at 0x0000023F0B472D50>
+             │    │   │    └ (<function _unary_response_in_pool at 0x0000023F0B4A3880>, <grpc._cython.cygrpc.RequestCallEvent object at 0x0000023F0B48FB00...
+             │    │   └ <concurrent.futures.thread._WorkItem object at 0x0000023F0B472D50>
+             │    └ <built-in method run of _contextvars.Context object at 0x0000023F0B5D6880>
+             └ <concurrent.futures.thread._WorkItem object at 0x0000023F0B472D50>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\grpc\_server.py", line 793, in _unary_response_in_pool
+    response, proceed = _call_behavior(
+                        └ <function _call_behavior at 0x0000023F0B4A3420>
+> File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\grpc\_server.py", line 610, in _call_behavior
+    response_or_iterator = behavior(argument, context)
+                           │        │         └ <grpc._server._Context object at 0x0000023F0B472990>
+                           │        └ mobile: "15822060532"
+                           │          
+                           └ <bound method UserServicer.GetUserByMobile of <user_srv.handler.user.UserServicer object at 0x0000023F0B46E900>>
+
+  File "D:\python\shop_srv_test\pythonProject1\user_srv\handler\user.py", line 65, in GetUserByMobile
+    user = User.get(User.mobile == request.mobile)
+           │    │   │    │         └ mobile: "15822060532"
+           │    │   │    │           
+           │    │   │    └ <peewee.FieldAccessor object at 0x0000023F0B401350>
+           │    │   └ <Model: User>
+           │    └ <classmethod(<function Model.get at 0x0000023F0B3799E0>)>
+           └ <Model: User>
+
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 6840, in get
+    return sq.get()
+           │  └ <function BaseModelSelect.get at 0x0000023F0B380040>
+           └ <peewee.ModelSelect object at 0x0000023F0B4023F0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 7297, in get
+    return clone.execute(database)[0]
+           │     │       └ None
+           │     └ <function BaseQuery.execute at 0x0000023F0B343380>
+           └ <peewee.ModelSelect object at 0x0000023F0B402060>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 2036, in inner
+    return method(self, database, *args, **kwargs)
+           │      │     │          │       └ {}
+           │      │     │          └ ()
+           │      │     └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           │      └ <peewee.ModelSelect object at 0x0000023F0B402060>
+           └ <function BaseQuery.execute at 0x0000023F0B3432E0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 2107, in execute
+    return self._execute(database)
+           │    │        └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           │    └ <function SelectBase._execute at 0x0000023F0B3493A0>
+           └ <peewee.ModelSelect object at 0x0000023F0B402060>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 2280, in _execute
+    cursor = database.execute(self)
+             │        │       └ <peewee.ModelSelect object at 0x0000023F0B402060>
+             │        └ <function Database.execute at 0x0000023F0B34F4C0>
+             └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3330, in execute
+    return self.execute_sql(sql, params)
+           │    │           │    └ ['15822060532', 1, 0]
+           │    │           └ 'SELECT `t1`.`id`, `t1`.`mobile`, `t1`.`password`, `t1`.`nick_name`, `t1`.`head_url`, `t1`.`birthday`, `t1`.`address`, `t1`.`...
+           │    └ <function ReconnectMixin.execute_sql at 0x0000023F0B4685E0>
+           └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\shortcuts.py", line 256, in execute_sql
+    return self._reconnect(super(ReconnectMixin, self).execute_sql, sql, params)
+           │    │                │               │                  │    └ ['15822060532', 1, 0]
+           │    │                │               │                  └ 'SELECT `t1`.`id`, `t1`.`mobile`, `t1`.`password`, `t1`.`nick_name`, `t1`.`head_url`, `t1`.`birthday`, `t1`.`address`, `t1`.`...
+           │    │                │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           │    │                └ <class 'playhouse.shortcuts.ReconnectMixin'>
+           │    └ <function ReconnectMixin._reconnect at 0x0000023F0B468720>
+           └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\shortcuts.py", line 279, in _reconnect
+    raise exc
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\shortcuts.py", line 263, in _reconnect
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('SELECT `t1`.`id`, `t1`.`mobile`, `t1`.`password`, `t1`.`nick_name`, `t1`.`head_url`, `t1`.`birthday`, `t1`.`address`, `t1`....
+           └ <bound method Database.execute_sql of <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3320, in execute_sql
+    with __exception_wrapper__:
+         └ <peewee.ExceptionWrapper object at 0x0000023F0B345C60>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3088, in __exit__
+    reraise(new_type, new_type(exc_value, *exc_args), traceback)
+    │       │         │        │           │          └ <traceback object at 0x0000023F0B6D0AC0>
+    │       │         │        │           └ (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         │        └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         └ <class 'peewee.OperationalError'>
+    │       └ <class 'peewee.OperationalError'>
+    └ <function reraise at 0x0000023F0AA75EE0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 196, in reraise
+    raise value.with_traceback(tb)
+          │     │              └ <traceback object at 0x0000023F0B6D0AC0>
+          │     └ <method 'with_traceback' of 'BaseException' objects>
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3321, in execute_sql
+    cursor = self.cursor()
+             │    └ <function Database.cursor at 0x0000023F0B34F380>
+             └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3311, in cursor
+    self.connect()
+    │    └ <function PooledDatabase.connect at 0x0000023F0B418D60>
+    └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 128, in connect
+    return super(PooledDatabase, self).connect(reuse_if_open)
+                 │               │             └ False
+                 │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+                 └ <class 'playhouse.pool.PooledDatabase'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3262, in connect
+    with __exception_wrapper__:
+         └ <peewee.ExceptionWrapper object at 0x0000023F0B345C60>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3088, in __exit__
+    reraise(new_type, new_type(exc_value, *exc_args), traceback)
+    │       │         │        │           │          └ <traceback object at 0x0000023F0B6D1600>
+    │       │         │        │           └ (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         │        └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+    │       │         └ <class 'peewee.OperationalError'>
+    │       └ <class 'peewee.OperationalError'>
+    └ <function reraise at 0x0000023F0AA75EE0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 196, in reraise
+    raise value.with_traceback(tb)
+          │     │              └ <traceback object at 0x0000023F0B6D1600>
+          │     └ <method 'with_traceback' of 'BaseException' objects>
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 3263, in connect
+    self._state.set_connection(self._connect())
+    │    │      │              │    └ <function PooledDatabase._connect at 0x0000023F0B418EA0>
+    │    │      │              └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+    │    │      └ <function _ConnectionState.set_connection at 0x0000023F0B34E5C0>
+    │    └ <peewee._ConnectionLocal object at 0x0000023F0B3D51F0>
+    └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 83, in inner
+    return fn(self, *args, **kwargs)
+           │  │      │       └ {}
+           │  │      └ ()
+           │  └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           └ <function PooledDatabase._connect at 0x0000023F0B418E00>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\playhouse\pool.py", line 177, in _connect
+    conn = super(PooledDatabase, self)._connect()
+                 │               └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+                 └ <class 'playhouse.pool.PooledDatabase'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\peewee.py", line 4229, in _connect
+    conn = mysql.connect(db=self.database, autocommit=True,
+           │     │          │    └ 'mxshop_usr_srv'
+           │     │          └ <user_srv.settings.settings.ReconnectMysqlDatabase object at 0x0000023F0B3938C0>
+           │     └ <class 'pymysql.connections.Connection'>
+           └ <module 'pymysql' from 'D:\\python\\shop_srv_test\\pythonProject1\\.venv\\Lib\\site-packages\\pymysql\\__init__.py'>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 361, in __init__
+    self.connect()
+    │    └ <function Connection.connect at 0x0000023F0B31BEC0>
+    └ <pymysql.connections.Connection object at 0x0000023F0B473110>
+  File "D:\python\shop_srv_test\pythonProject1\.venv\Lib\site-packages\pymysql\connections.py", line 716, in connect
+    raise exc
+          └ OperationalError(2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+
+peewee.OperationalError: (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+2025-07-16 23:06:57.773 | INFO     | __main__:on_exit:18 - 进程中断
